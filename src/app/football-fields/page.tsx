@@ -46,7 +46,7 @@ export default function FootballFieldPage() {
   const [fieldTeam, setCourtTeam] = useState('')
   const [fieldSize, setCourtSize] = useState('')
   const [fieldUse, setCourtUse] = useState('Wall art')
-  const fieldSizes = ['2 ft', '3 ft', '4 ft', '5 ft']
+  const fieldSizes: Record<string, string> = { '2 ft': '$650', '3 ft': '$1,100', '4 ft': '$1,750', '5 ft': '$2,300' }
 
   const update = (field: keyof FormData, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -69,7 +69,7 @@ export default function FootballFieldPage() {
     try {
       const submission = {
         ...form,
-        ...{ dimensions: fieldSize, budget: '', style: fieldUse, colorPreference: '', description: `Preferred contact: ${form.contactPreference}\nTeam / field: ${fieldTeam}\nIntended use: ${fieldUse}\n${form.description}` },
+        ...{ dimensions: fieldSize, budget: `Starting at ${fieldSizes[fieldSize]}`, style: fieldUse, colorPreference: '', description: `Preferred contact: ${form.contactPreference}\nTeam / field: ${fieldTeam}\nIntended use: ${fieldUse}\n${form.description}` },
         ...(uploadsEnabled && photos.length ? { photos } : {}),
         timestamp: new Date().toISOString(),
         action: 'submitOrder',
@@ -167,9 +167,9 @@ export default function FootballFieldPage() {
                 <label htmlFor="field-size" className="block text-sm font-medium text-charcoal mb-1">Field Size *</label>
                 <select id="field-size" required value={fieldSize} onChange={(e) => setCourtSize(e.target.value)} className="w-full px-4 py-3 border border-border rounded bg-warm-white focus:outline-none focus:ring-2 focus:ring-walnut/30">
                   <option value="">Select a size...</option>
-                  {fieldSizes.map((size) => <option key={size} value={size}>{size} wide</option>)}
+                  {Object.entries(fieldSizes).map(([size, price]) => <option key={size} value={size}>{size} wide — Starting at {price}</option>)}
                 </select>
-                <p className="mt-2 text-sm text-muted">Pricing will be confirmed with your custom quote. Desks and tabletops may cost extra.</p>
+                <p className="mt-2 text-sm text-muted">All starting prices include standard shipping within the contiguous United States. Final pricing depends on design complexity, materials, and customization. Desks and tabletops may cost extra.</p>
               </div>
               <div>
                 <label htmlFor="field-use" className="block text-sm font-medium text-charcoal mb-1">Intended Use</label>
