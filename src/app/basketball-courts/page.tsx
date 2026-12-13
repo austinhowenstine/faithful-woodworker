@@ -46,7 +46,7 @@ export default function BasketballCourtPage() {
   const [courtTeam, setCourtTeam] = useState('')
   const [courtSize, setCourtSize] = useState('')
   const [courtUse, setCourtUse] = useState('Wall art')
-  const courtPrices: Record<string, string> = { '2 ft': '$700', '3 ft': '$1,200', '4 ft': '$1,750', '5 ft': '$2,500' }
+  const courtPrices: Record<string, string> = { '2 ft': '$900', '3 ft': '$1,450', '4 ft': '$2,100', '5 ft': '$2,750' }
 
   const update = (field: keyof FormData, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -170,7 +170,7 @@ export default function BasketballCourtPage() {
                   {Object.entries(courtPrices).map(([size, price]) => <option key={size} value={size}>{size} wide — Starting at {price}</option>)}
                 </select>
                 {courtSize && <p className="mt-2 font-medium text-walnut">Starting price: {courtPrices[courtSize]}</p>}
-                <p className="mt-2 text-sm text-muted">Prices are starting prices and may vary based on design complexity and customization. Desks and tabletops may cost extra.</p>
+                <p className="mt-2 text-sm text-muted">All prices include standard shipping within the contiguous United States. Pricing may increase depending on design complexity, specialty flooring, and additional customizations. Desks and tabletops may cost extra.</p>
               </div>
               <div>
                 <label htmlFor="court-use" className="block text-sm font-medium text-charcoal mb-1">Intended Use</label>
@@ -187,7 +187,7 @@ export default function BasketballCourtPage() {
             <textarea rows={5} value={form.description} onChange={(e) => update('description', e.target.value)} placeholder="Tell me about your idea — what it's for, any specific details, reference images you have in mind..." className="w-full px-4 py-3 border border-border rounded bg-warm-white focus:outline-none focus:ring-2 focus:ring-walnut/30 resize-y" />
           </div>
 
-          <p className="text-sm text-muted italic">Current turnaround time will be confirmed with your quote.</p>
+          <p className="text-sm text-muted italic">Current estimated turnaround time is 15 weeks.</p>
 
           {uploadsEnabled && <ReferencePhotos photos={photos} onChange={setPhotos} />}
 
