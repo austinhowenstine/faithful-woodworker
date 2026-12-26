@@ -35,7 +35,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { title: 'Basketball Courts', href: '/basketball-courts/', image: assetPath('/photos/Arizona.jpeg'), alt: 'Custom Arizona basketball court replica', description: 'Handcrafted replicas of your favorite courts.', button: 'Request a Court' },
+              { title: 'Basketball Courts', href: '/basketball-courts/', image: assetPath('/photos/infinitehitting.jpeg'), alt: 'Handcrafted custom basketball court', description: 'Handcrafted replicas of your favorite courts.', button: 'Request a Court' },
               { title: 'Football Fields', href: '/football-fields/', image: assetPath('/photos/clemson.jpeg'), alt: 'Custom Clemson football field replica', description: 'Bring your favorite football field to life.', button: 'Request a Field' },
               { title: 'Other Custom Projects', href: '/order/', image: portfolioImagePath('P1020654.JPG'), alt: 'Custom handcrafted wooden sign', description: 'Custom signs, portraits, and other woodworking projects.', button: 'Request a Project' },
             ].map((item) => (
