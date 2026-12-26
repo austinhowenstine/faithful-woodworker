@@ -121,7 +121,7 @@ export default function BasketballCourtPage() {
         <div className="text-center mb-12">
           <h1 className="font-display text-4xl md:text-5xl text-walnut mb-4">Request a Custom Basketball Court</h1>
           <p className="text-muted text-lg">Choose your court design and size below, and I’ll get back to you with a custom quote.</p>
-          <img src={assetPath('/photos/kentucky-court.jpg')} alt="Handcrafted Kentucky basketball court replica" className="w-full h-auto rounded-xl mt-8" />
+          <img src={assetPath('/photos/infinitehitting.jpeg')} alt="Handcrafted custom basketball court" className="w-full h-auto rounded-xl mt-8" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
