@@ -33,15 +33,28 @@ export default function HomePage() {
             <h1 className="font-display text-4xl md:text-6xl mb-4">Handcrafted Custom Woodwork</h1>
             <p className="text-lg text-cream/80">Choose your project below to request a custom quote.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
             {[
               { title: 'Basketball Courts', href: '/basketball-courts/', image: assetPath('/photos/infinitehitting.jpeg'), alt: 'Handcrafted custom basketball court', description: 'Handcrafted replicas of your favorite courts.', button: 'Request a Court' },
               { title: 'Football Fields', href: '/football-fields/', image: assetPath('/photos/clemson.jpeg'), alt: 'Custom Clemson football field replica', description: 'Bring your favorite football field to life.', button: 'Request a Field' },
+              { title: 'Baseball Fields', href: '/baseball-fields/', image: null, alt: 'Baseball diamond illustration', description: 'Handcrafted replicas of your favorite baseball fields.', button: 'Request a Field' },
               { title: 'Other Custom Projects', href: '/order/', image: portfolioImagePath('P1020654.JPG'), alt: 'Custom handcrafted wooden sign', description: 'Custom signs, portraits, and other woodworking projects.', button: 'Request a Project' },
             ].map((item) => (
               <Link key={item.href} href={item.href} className="group flex flex-col overflow-hidden rounded-xl bg-warm-white text-walnut shadow-xl">
                 <div className="aspect-[4/3] overflow-hidden bg-border">
-                  <img src={item.image} alt={item.alt} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                  {item.image ? (
+                    <img src={item.image} alt={item.alt} className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                  ) : (
+                    <div role="img" aria-label={item.alt} className="w-full h-full flex items-center justify-center bg-[#d3d8c4]">
+                      <div className="relative w-[46%] aspect-square rotate-45 rounded-sm border-[3px] border-cream bg-[#a67d59] shadow-md">
+                        <div className="absolute inset-[15%] bg-[#667c53] border-2 border-cream/80" />
+                        {['top-0 left-0', 'top-0 right-0', 'bottom-0 left-0', 'bottom-0 right-0'].map((position) => (
+                          <span key={position} className={`absolute ${position} w-[10%] aspect-square bg-warm-white border border-walnut/20`} />
+                        ))}
+                        <span className="absolute inset-[43%] rounded-full bg-[#a67d59] border border-cream/80" />
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col items-center text-center p-6">
                   <h2 className="font-display text-2xl md:text-3xl mb-3">{item.title}</h2>
